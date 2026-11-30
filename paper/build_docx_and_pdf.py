@@ -26,17 +26,17 @@ R = f"{{{R_NS}}}"
 NS = {"w": W_NS, "r": R_NS}
 
 CONTENT_W_DXA = 9346   # 11906 - 2 * 1280 margins (~16.49 cm)
-BODY_SZ = "21"         # 10.5 pt (五号, clear standard academic font)
-BODY_LINE = "290"      # 14.5 pt clean line height
-BODY_AFTER = "32"
-ABS_SZ = "19"          # 9.5 pt for Abstract block
-ABS_LINE = "255"
-H1_SZ = "26"           # 13.0 pt bold Heiti
-H2_SZ = "23"           # 11.5 pt bold Heiti
-TBL_SZ = "20"          # 10.0 pt clear, large table text
-CAP_SZ = "20"          # 10.0 pt bold Heiti captions
-REF_SZ = "18"          # 9.0 pt references
-REF_LINE = "240"
+BODY_SZ = "24"         # 12.0 pt (小四, exact user requirement!)
+BODY_LINE = "314"      # 15.7 pt clean line height for 12pt Xiaosi body
+BODY_AFTER = "24"
+ABS_SZ = "21"          # 10.5 pt (五号) for Abstract block
+ABS_LINE = "265"
+H1_SZ = "28"           # 14.0 pt (四号) bold 黑体
+H2_SZ = "26"           # 13.0 pt bold 黑体
+TBL_SZ = "20"          # 10.0 pt clear, large table text (宋体 / header 黑体)
+CAP_SZ = "21"          # 10.5 pt (五号) bold 黑体 captions
+REF_SZ = "19"          # 9.5 pt 宋体 references
+REF_LINE = "238"
 
 
 def w_el(tag, attrib=None, parent=None):
@@ -46,7 +46,7 @@ def w_el(tag, attrib=None, parent=None):
     return el
 
 
-def set_rfonts(rPr, ascii_f="Times New Roman", east_f="Songti SC"):
+def set_rfonts(rPr, ascii_f="Times New Roman", east_f="宋体"):
     w_el("rFonts", {
         W + "ascii": ascii_f,
         W + "hAnsi": ascii_f,
@@ -55,7 +55,7 @@ def set_rfonts(rPr, ascii_f="Times New Roman", east_f="Songti SC"):
     }, rPr)
 
 
-def add_run(p, text, ascii_f="Times New Roman", east_f="Songti SC", sz=BODY_SZ, bold=False, italic=False, sup=False, color=None, underline=False):
+def add_run(p, text, ascii_f="Times New Roman", east_f="宋体", sz=BODY_SZ, bold=False, italic=False, sup=False, color=None, underline=False):
     if not text:
         return
     r = w_el("r", parent=p)
@@ -87,7 +87,7 @@ def add_run(p, text, ascii_f="Times New Roman", east_f="Songti SC", sz=BODY_SZ, 
 TOKEN_RE = re.compile(r"(https://[^\s。，；）)]+|\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`|\[\d+(?:[-,，–]\s*\d+)*\])")
 
 
-def append_rich_runs(p, text, ascii_f="Times New Roman", east_f="Songti SC", sz=BODY_SZ, default_bold=False, default_italic=False, link_registrar=None):
+def append_rich_runs(p, text, ascii_f="Times New Roman", east_f="宋体", sz=BODY_SZ, default_bold=False, default_italic=False, link_registrar=None):
     pos = 0
     for m in TOKEN_RE.finditer(text):
         if m.start() > pos:
@@ -147,7 +147,7 @@ def make_title_p(text):
     w_el("snapToGrid", {W + "val": "0"}, pPr)
     w_el("spacing", {W + "before": "15", W + "after": "90", W + "line": "380", W + "lineRule": "exact"}, pPr)
     w_el("jc", {W + "val": "center"}, pPr)
-    add_run(p, text, "Arial", "Heiti SC", sz="29", bold=True)
+    add_run(p, text, "Arial", "黑体", sz="32", bold=True)
     return p
 
 
@@ -156,16 +156,16 @@ def make_abstract_p(label, content, is_en=False, is_kw=False):
     pPr = w_el("pPr", parent=p)
     w_el("snapToGrid", {W + "val": "0"}, pPr)
     disable_autospace(pPr)
-    after = "50" if is_kw else "25"
+    after = "45" if is_kw else "25"
     w_el("spacing", {W + "before": "0", W + "after": after, W + "line": ABS_LINE, W + "lineRule": "exact"}, pPr)
     w_el("ind", {W + "left": "160", W + "right": "160", W + "firstLine": "0"}, pPr)
     w_el("jc", {W + "val": "both"}, pPr)
     if is_en:
-        add_run(p, label, "Times New Roman", "Songti SC", sz=ABS_SZ, bold=True)
-        append_rich_runs(p, content, "Times New Roman", "Songti SC", sz=ABS_SZ)
+        add_run(p, label, "Times New Roman", "宋体", sz=ABS_SZ, bold=True)
+        append_rich_runs(p, content, "Times New Roman", "宋体", sz=ABS_SZ)
     else:
-        add_run(p, label, "Arial", "Heiti SC", sz=ABS_SZ, bold=True)
-        append_rich_runs(p, content, "Times New Roman", "Songti SC", sz=ABS_SZ)
+        add_run(p, label, "Arial", "黑体", sz=ABS_SZ, bold=True)
+        append_rich_runs(p, content, "Times New Roman", "宋体", sz=ABS_SZ)
     return p
 
 
@@ -175,10 +175,10 @@ def make_h1_p(text):
     w_el("keepNext", parent=pPr)
     w_el("snapToGrid", {W + "val": "0"}, pPr)
     disable_autospace(pPr)
-    w_el("spacing", {W + "before": "135", W + "after": "45", W + "line": "320", W + "lineRule": "exact"}, pPr)
+    w_el("spacing", {W + "before": "140", W + "after": "50", W + "line": "340", W + "lineRule": "exact"}, pPr)
     w_el("ind", {W + "firstLine": "0"}, pPr)
     w_el("jc", {W + "val": "left"}, pPr)
-    add_run(p, text, "Arial", "Heiti SC", sz=H1_SZ, bold=True)
+    add_run(p, text, "Arial", "黑体", sz=H1_SZ, bold=True)
     return p
 
 
@@ -188,10 +188,10 @@ def make_h2_p(text):
     w_el("keepNext", parent=pPr)
     w_el("snapToGrid", {W + "val": "0"}, pPr)
     disable_autospace(pPr)
-    w_el("spacing", {W + "before": "95", W + "after": "30", W + "line": "300", W + "lineRule": "exact"}, pPr)
-    w_el("ind", {W + "firstLine": "420"}, pPr)
+    w_el("spacing", {W + "before": "100", W + "after": "35", W + "line": "320", W + "lineRule": "exact"}, pPr)
+    w_el("ind", {W + "firstLine": "0"}, pPr)
     w_el("jc", {W + "val": "left"}, pPr)
-    add_run(p, text, "Arial", "Heiti SC", sz=H2_SZ, bold=True)
+    add_run(p, text, "Arial", "黑体", sz=H2_SZ, bold=True)
     return p
 
 
@@ -201,9 +201,9 @@ def make_body_p(text, link_registrar=None):
     w_el("snapToGrid", {W + "val": "0"}, pPr)
     disable_autospace(pPr)
     w_el("spacing", {W + "before": "0", W + "after": BODY_AFTER, W + "line": BODY_LINE, W + "lineRule": "exact"}, pPr)
-    w_el("ind", {W + "firstLine": "420"}, pPr)
+    w_el("ind", {W + "firstLine": "480"}, pPr)
     w_el("jc", {W + "val": "both"}, pPr)
-    append_rich_runs(p, text, "Times New Roman", "Songti SC", sz=BODY_SZ, link_registrar=link_registrar)
+    append_rich_runs(p, text, "Times New Roman", "宋体", sz=BODY_SZ, link_registrar=link_registrar)
     return p
 
 
@@ -213,9 +213,9 @@ def make_ref_header_p(text="参 考 文 献"):
     w_el("keepNext", parent=pPr)
     w_el("snapToGrid", {W + "val": "0"}, pPr)
     disable_autospace(pPr)
-    w_el("spacing", {W + "before": "125", W + "after": "65"}, pPr)
+    w_el("spacing", {W + "before": "130", W + "after": "65"}, pPr)
     w_el("jc", {W + "val": "center"}, pPr)
-    add_run(p, text, "Arial", "Heiti SC", sz="26", bold=True)
+    add_run(p, text, "Arial", "黑体", sz=H1_SZ, bold=True)
     return p
 
 
@@ -225,9 +225,9 @@ def make_ref_item_p(text):
     w_el("snapToGrid", {W + "val": "0"}, pPr)
     disable_autospace(pPr)
     w_el("spacing", {W + "before": "0", W + "after": "18", W + "line": REF_LINE, W + "lineRule": "exact"}, pPr)
-    w_el("ind", {W + "left": "360", W + "hanging": "360"}, pPr)
+    w_el("ind", {W + "left": "420", W + "hanging": "420"}, pPr)
     w_el("jc", {W + "val": "left"}, pPr)
-    add_run(p, text, "Times New Roman", "Songti SC", sz=REF_SZ, bold=False)
+    add_run(p, text, "Times New Roman", "宋体", sz=REF_SZ, bold=False)
     return p
 
 
@@ -242,7 +242,7 @@ def make_caption_p(text, is_table=False):
     else:
         w_el("spacing", {W + "before": "25", W + "after": "80"}, pPr)
     w_el("jc", {W + "val": "center"}, pPr)
-    add_run(p, text, "Arial", "Heiti SC", sz=CAP_SZ, bold=True)
+    add_run(p, text, "Arial", "黑体", sz=CAP_SZ, bold=True)
     return p
 
 
@@ -370,9 +370,9 @@ def make_three_line_table(rows, aligns):
             w_el("jc", {W + "val": jc_val}, pPr)
 
             if r_idx == 0:
-                append_rich_runs(p, cell_txt, "Arial", "Heiti SC", sz=TBL_SZ, default_bold=True)
+                append_rich_runs(p, cell_txt, "Arial", "黑体", sz=TBL_SZ, default_bold=True)
             else:
-                append_rich_runs(p, cell_txt, "Times New Roman", "Songti SC", sz=TBL_SZ, default_bold=False)
+                append_rich_runs(p, cell_txt, "Times New Roman", "宋体", sz=TBL_SZ, default_bold=False)
     return tbl
 
 
@@ -388,7 +388,7 @@ def update_cover_page(cover_tbl, cn_title: str, en_title: str):
     # Update Top Course Header: ps[2] -> 《数据科学前沿分析研究》
     for r in list(ps[2].findall("w:r", NS)):
         ps[2].remove(r)
-    add_run(ps[2], "《数据科学前沿分析研究》", "Times New Roman", "宋体", sz="46", bold=True, color="000000")
+    add_run(ps[2], "《数据科学前沿分析研究》", "Arial", "黑体", sz="46", bold=True, color="000000")
 
     # Update Chinese Report Title: ps[3]
     sp3 = ps[3].find("w:pPr/w:spacing", NS)
@@ -397,7 +397,7 @@ def update_cover_page(cover_tbl, cn_title: str, en_title: str):
         sp3.set(W + "after", "80")
     for r in list(ps[3].findall("w:r", NS)):
         ps[3].remove(r)
-    add_run(ps[3], cn_title, "Times New Roman", "宋体", sz="28", bold=True, color="000000")
+    add_run(ps[3], cn_title, "Arial", "黑体", sz="30", bold=True, color="000000")
 
     # Update English Report Title: ps[4]
     for r in list(ps[4].findall("w:r", NS)):
@@ -758,7 +758,12 @@ def build_docx_and_pdf():
         )
         fodt_path = os.path.join(tmpd, "paper.fodt")
         with open(fodt_path, "r", encoding="utf-8") as ff:
-            fodt_xml = ff.read().replace('text-autospace="ideograph-alpha"', 'text-autospace="none"')
+            fodt_xml = (
+                ff.read()
+                .replace('text-autospace="ideograph-alpha"', 'text-autospace="none"')
+                .replace("宋体", "Songti SC")
+                .replace("黑体", "Heiti SC")
+            )
         with open(fodt_path, "w", encoding="utf-8") as ff:
             ff.write(fodt_xml)
         subprocess.run(
@@ -790,7 +795,7 @@ def build_docx_and_pdf():
         pix = page.get_pixmap(dpi=165)
         pix.save(os.path.join(preview_dir, f"page_{idx+1:02d}.png"))
 
-    assert "github.com/sea-ocean/dialect-speech-antispoofing-at4" in full_pdf_txt, "GitHub link missing from PDF!"
+    assert "github.com/sea-ocean/dialect-speech-antispoofing-at4" in re.sub(r"\s+", "", full_pdf_txt), "GitHub link missing from PDF!"
     print("[PDF Verification PASSED] Cover instructor = 刘文坚, GitHub URL verified in PDF!")
 
 
