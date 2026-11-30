@@ -1,5 +1,5 @@
-# 基于多语种预训练层级适配的方言语音鉴伪研究
-**Cross-Dialect Speech Anti-Spoofing via Multilingual Pre-trained Layer Attention and Lightweight Bottleneck Adaptation**
+# 基于多语种预训练模型与多层特征融合的方言语音鉴伪研究
+**Cross-Dialect Speech Anti-Spoofing Based on Multilingual Pre-trained Models and Multi-Layer Feature Fusion**
 
 > **《数据科学前沿分析研究》AT4期末整合报告与开源代码仓库**
 > - **作者信息**：朱海 | 学号：`D26092100341` | 澳门城市大学 数据科学学院 | `d26092100341@cityu.edu.mo`

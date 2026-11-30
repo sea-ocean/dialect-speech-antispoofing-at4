@@ -1,5 +1,5 @@
-# 基于多语种预训练层级适配的方言语音鉴伪研究
-**Cross-Dialect Speech Anti-Spoofing via Multilingual Pre-trained Layer Attention and Lightweight Bottleneck Adaptation**
+# 基于多语种预训练模型与多层特征融合的方言语音鉴伪研究
+**Cross-Dialect Speech Anti-Spoofing Based on Multilingual Pre-trained Models and Multi-Layer Feature Fusion**
 
 ---
 

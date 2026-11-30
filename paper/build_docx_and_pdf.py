@@ -143,11 +143,11 @@ def disable_autospace(pPr):
 def make_title_p(text):
     p = w_el("p")
     pPr = w_el("pPr", parent=p)
-    w_el("snapToGrid", {W + "val": "0"}, pPr)
     disable_autospace(pPr)
+    w_el("snapToGrid", {W + "val": "0"}, pPr)
     w_el("spacing", {W + "before": "15", W + "after": "90", W + "line": "380", W + "lineRule": "exact"}, pPr)
     w_el("jc", {W + "val": "center"}, pPr)
-    add_run(p, text, "Arial", "Heiti SC", sz="31", bold=True)
+    add_run(p, text, "Arial", "Heiti SC", sz="29", bold=True)
     return p
 
 
@@ -397,12 +397,12 @@ def update_cover_page(cover_tbl, cn_title: str, en_title: str):
         sp3.set(W + "after", "80")
     for r in list(ps[3].findall("w:r", NS)):
         ps[3].remove(r)
-    add_run(ps[3], cn_title, "Times New Roman", "宋体", sz="31", bold=True, color="000000")
+    add_run(ps[3], cn_title, "Times New Roman", "宋体", sz="28", bold=True, color="000000")
 
     # Update English Report Title: ps[4]
     for r in list(ps[4].findall("w:r", NS)):
         ps[4].remove(r)
-    add_run(ps[4], en_title, "Times New Roman", "宋体", sz="26", bold=True, color="000000")
+    add_run(ps[4], en_title, "Times New Roman", "宋体", sz="24", bold=True, color="000000")
 
     # Remove redundant blank paragraph ps[6]
     parent6 = ps[6].getparent()
