@@ -1,5 +1,5 @@
-# 基于多语种预训练模型与多层特征融合的方言语音鉴伪研究
-**Cross-Dialect Speech Anti-Spoofing Based on Multilingual Pre-trained Models and Multi-Layer Feature Fusion**
+# 基于多语种预训练与多层特征融合的方言语音鉴伪研究
+**Cross-Dialect Speech Anti-Spoofing Based on Multilingual Pre-training and Multi-Layer Feature Fusion**
 
 ---
 

@@ -84,15 +84,15 @@ def main():
     tf.word_wrap = True
     p0 = tf.paragraphs[0]
     r = p0.add_run()
-    r.text = "基于多语种预训练模型与多层特征融合的方言语音鉴伪研究"
-    r.font.size = Pt(30)
+    r.text = "基于多语种预训练与多层特征融合的方言语音鉴伪研究"
+    r.font.size = Pt(31)
     r.font.bold = True
     r.font.color.rgb = WHITE
 
     p1 = tf.add_paragraph()
     p1.space_before = Pt(16)
     r2 = p1.add_run()
-    r2.text = "Cross-Dialect Speech Anti-Spoofing Based on Multilingual\nPre-trained Models and Multi-Layer Feature Fusion"
+    r2.text = "Cross-Dialect Speech Anti-Spoofing Based on Multilingual\nPre-training and Multi-Layer Feature Fusion"
     r2.font.size = Pt(17)
     r2.font.color.rgb = RGBColor(147, 197, 253)
 
